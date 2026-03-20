@@ -1,65 +1,75 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="relative min-h-screen overflow-hidden">
+      {/* Aurora background layers */}
+      <div className="aurora-bg" />
+      <div className="aurora-orb aurora-orb-1" />
+      <div className="aurora-orb aurora-orb-2" />
+      <div className="aurora-orb aurora-orb-3" />
+      <div className="grain" />
+
+      {/* Content */}
+      <div className="relative z-10">
+        {/* Nav */}
+        <nav className="flex items-center justify-between px-8 py-6 animate-reveal">
+          <div className="font-display text-2xl font-semibold tracking-tight">
+            Lumina
+          </div>
+          <div className="flex items-center gap-8">
+            <a href="#features" className="text-fg-muted hover:text-fg transition-colors text-sm">
+              Features
+            </a>
+            <a href="#about" className="text-fg-muted hover:text-fg transition-colors text-sm">
+              About
+            </a>
+            <button className="px-4 py-2 text-sm font-medium rounded-full border border-white/10 hover:border-white/30 transition-colors">
+              Sign In
+            </button>
+          </div>
+        </nav>
+
+        {/* Hero */}
+        <section className="flex flex-col items-center justify-center min-h-[80vh] px-8 text-center">
+          <div className="animate-reveal delay-100">
+            <span className="inline-block px-4 py-1.5 mb-8 text-xs font-medium tracking-widest uppercase rounded-full bg-white/5 border border-white/10 text-fg-muted">
+              Introducing Lumina 2.0
+            </span>
+          </div>
+
+          <h1 className="font-display text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-medium leading-none tracking-tight mb-8 animate-reveal delay-200">
+            <span className="block">See</span>
+            <span className="text-gradient">Beyond</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="max-w-lg text-lg text-fg-muted mb-12 animate-reveal delay-300">
+            The creative tool that transforms imagination into reality.
+            Powered by intuition, designed for visionaries.
           </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 animate-reveal delay-400">
+            <button className="btn-glow px-8 py-4 text-sm font-semibold rounded-full text-bg-deep">
+              Start Creating
+            </button>
+            <button className="px-8 py-4 text-sm font-medium rounded-full border border-white/10 hover:border-white/30 hover:bg-white/5 transition-all">
+              Watch Demo
+            </button>
+          </div>
+        </section>
+
+        {/* Floating badge */}
+        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-reveal delay-500">
+          <div className="flex items-center gap-3 px-5 py-3 rounded-full bg-bg-elevated/80 backdrop-blur-xl border border-white/5">
+            <div className="flex -space-x-2">
+              <div className="w-6 h-6 rounded-full bg-accent-cyan" />
+              <div className="w-6 h-6 rounded-full bg-accent-magenta" />
+              <div className="w-6 h-6 rounded-full bg-accent-amber" />
+            </div>
+            <span className="text-sm text-fg-muted">
+              <span className="text-fg font-medium">12,000+</span> creators already aboard
+            </span>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
